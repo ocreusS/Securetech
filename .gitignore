@@ -1,7 +1,8 @@
-# Secretos
-#.env
-#*.env
-#!.env.example
+# Secrets
+.env
+.env.*
+*.env
+!.env.example
 
 # WireGuard y claves
 *.key
