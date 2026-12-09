@@ -10,6 +10,7 @@
 ![MinIO](https://img.shields.io/badge/Storage-MinIO-red)
 ![WireGuard](https://img.shields.io/badge/VPN-WireGuard-88171A)
 ![Platform](https://img.shields.io/badge/Platform-Linux%20%7C%20Windows-blue)
+![License](https://img.shields.io/badge/License-MIT-green.svg)
 ![Status](https://img.shields.io/badge/Status-Academic%20Prototype-orange)
 
 ## Overview
@@ -42,6 +43,10 @@ SecureTECH explores how existing technologies can be
 integrated into an intuitive and resource-conscious solution
 that reduces the complexity of backup administration.
 
+We believe that reliable IT infrastructure and data protection
+should be accessible to organizations regardless of their
+size, financial resources or technical expertise.
+
 ## Key Features
 
 - Automated and scheduled endpoint backups.
@@ -55,6 +60,7 @@ that reduces the complexity of backup administration.
 - Private client connectivity through WireGuard.
 - Backup restoration and recovery validation.
 - Containerized server infrastructure using Docker Compose.
+- Self-hosted infrastructure and data management.
 
 ## Architecture
 
@@ -87,6 +93,10 @@ snapshots stored in MinIO.
 PostgreSQL manages backup metadata and execution results,
 while Grafana provides centralized monitoring.
 
+The PHP web application provides a centralized interface
+for managing backup operations and accessing infrastructure
+information.
+
 ## Technology Stack
 
 | Component | Technology |
@@ -101,6 +111,7 @@ while Grafana provides centralized monitoring.
 | Private networking | WireGuard |
 | Linux automation | Bash and cron |
 | Windows automation | PowerShell and Task Scheduler |
+| Version control | Git and GitHub |
 
 ## Backup Workflow
 
@@ -130,6 +141,7 @@ securetech/
 ├── .env.example
 ├── .gitignore
 ├── docker-compose.yml
+├── LICENSE
 └── README.md
 ```
 
@@ -156,6 +168,7 @@ environment-specific credentials before deploying them.
 - Docker.
 - Docker Compose v2.
 - Ubuntu or Windows test endpoints.
+- Basic knowledge of system administration and networking.
 
 ### Server Setup
 
@@ -194,10 +207,20 @@ Check the service status:
 docker compose ps
 ```
 
+Inspect service logs when troubleshooting:
+
+```bash
+docker compose logs
+```
+
 The original deployment was designed for a specific
 academic environment. Additional network, database,
 domain and credential configuration may be required
 for a clean installation.
+
+These instructions provide a starting point for
+experimentation and are not a fully validated
+production deployment procedure.
 
 ## Security Considerations
 
@@ -211,6 +234,13 @@ design principles:
 - API authentication.
 - Dedicated database access for monitoring.
 - Environment-based configuration.
+
+Sensitive environment variables should be stored in
+a local `.env` file and must never be committed to
+a public repository.
+
+The `.env.example` file provides a configuration
+template without operational credentials.
 
 The project remains an academic prototype and has
 not undergone a formal production security audit.
@@ -241,26 +271,104 @@ Validation included:
 No production adoption figures or formal security
 certifications are claimed.
 
+## Project Reach and Potential Impact
+
+SecureTECH addresses practical infrastructure challenges
+that affect small businesses, independent system
+administrators and technical education environments.
+
+Its modular architecture provides a foundation for
+exploring how self-hosted and open-source technologies
+can support reliable data protection without depending
+entirely on expensive proprietary solutions.
+
+Potential beneficiaries include:
+
+- Small and medium-sized businesses.
+- Independent system administrators.
+- IT infrastructure professionals.
+- Cybersecurity and networking students.
+- Developers interested in self-hosted infrastructure.
+- Educational institutions and technical training environments.
+
+The project currently has limited public adoption and
+does not yet have established download, dependency or
+production usage metrics.
+
+Our objective is to increase its practical value through
+better documentation, improved security, reusable
+automation components and continued development.
+
 ## Development Roadmap
 
 The following improvements represent potential
-future development objectives:
+future development objectives.
+
+### Security and Reliability
 
 - [ ] Improve authentication and authorization.
 - [ ] Strengthen secrets management.
 - [ ] Improve backup and recovery workflows.
+- [ ] Enhance API security.
+- [ ] Improve error handling and operational reliability.
+
+### Infrastructure and Automation
+
 - [ ] Optimize Docker deployments.
 - [ ] Introduce automated testing.
 - [ ] Implement continuous integration.
 - [ ] Improve cross-platform installation procedures.
-- [ ] Extend monitoring and failure notifications.
 - [ ] Develop reusable infrastructure automation utilities.
-- [ ] Explore privacy-focused AI-assisted backup diagnostics.
+- [ ] Extend monitoring and failure notifications.
+
+### Accessibility and Documentation
+
 - [ ] Improve accessibility and user experience.
+- [ ] Simplify installation and configuration.
+- [ ] Expand technical documentation.
+- [ ] Make infrastructure management more intuitive
+      for users without advanced technical knowledge.
+
+### Artificial Intelligence Integration
+
+- [ ] Explore privacy-focused AI-assisted backup diagnostics.
+- [ ] Investigate intelligent infrastructure monitoring.
+- [ ] Explore automated technical assistance.
+- [ ] Evaluate resource-efficient, self-hosted AI solutions.
+- [ ] Investigate permission-aware access to infrastructure
+      information.
+
+These AI-related capabilities are research and development
+objectives, not currently implemented features.
 
 The long-term objective is to evolve SecureTECH into
 a more secure, maintainable and reusable infrastructure
 project that can benefit the developer community.
+
+## Open-Source Philosophy
+
+SecureTECH is intended to encourage learning,
+collaboration and responsible technological development.
+
+We believe that open-source software can play an important
+role in making advanced infrastructure technologies more
+accessible to individuals and organizations with limited
+financial or technical resources.
+
+By sharing reusable software, documentation and practical
+infrastructure implementations, we aim to contribute
+to an ecosystem where developers can learn from each
+other, improve existing solutions and build more
+accessible technology.
+
+Our approach prioritizes:
+
+- Privacy and responsible data management.
+- Security-conscious software development.
+- Resource efficiency.
+- Accessibility and usability.
+- Maintainability and transparency.
+- Knowledge sharing and community collaboration.
 
 ## Project Status
 
@@ -290,13 +398,36 @@ in Spain.
 Constructive feedback, bug reports, documentation
 improvements and technical suggestions are welcome.
 
-Please use GitHub Issues to report problems or
-propose improvements.
+Potential areas of contribution include:
+
+- Security improvements.
+- Infrastructure optimization.
+- Cross-platform compatibility.
+- Automated testing.
+- Documentation.
+- Backup reliability.
+- Accessibility.
+- Monitoring and observability.
+
+To contribute:
+
+1. Fork the repository.
+2. Create a dedicated branch for your changes.
+3. Implement and document your improvements.
+4. Test your changes in an isolated environment.
+5. Submit a pull request describing your contribution.
+
+Please use [GitHub Issues](https://github.com/ocreusS/securetech/issues)
+to report problems or propose improvements.
+
+Do not publish passwords, API keys, private keys or
+other sensitive information in issues or pull requests.
 
 ## License
 
-See the LICENSE file, if present, for the applicable
-licensing terms.
+SecureTECH is released under the MIT License.
+
+See the [LICENSE](LICENSE) file for more information.
 
 Third-party components remain subject to their
 respective licenses.
